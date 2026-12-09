@@ -3,87 +3,94 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/moosa-irfaan',
   email: 'moosairfaan03@gmail.com',
   resume: '/resume.pdf',
-  // Paste your tech Instagram URL here, e.g. 'https://instagram.com/yourhandle'
-  instagram: null,
+  instagram: 'https://www.instagram.com/fintechbymoosa/',
+  youtube: 'https://www.youtube.com/channel/UCYJPXYzqSi_0q2BedtMCAyg',
 }
 
 export const NAV = [
+  { label: 'Selected', href: '#selected' },
   { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Explore', href: '#explore' },
   { label: 'About', href: '#about' },
-  { label: 'Resume', href: LINKS.resume, external: true },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const HERO = {
   name: 'Moosa Irfaan',
-  handle: 'moosairfaan.dev',
   description:
-    'Software engineer building AI systems, developer tools, and full-stack applications. Co-founder at Verri Labs.',
-  status: [
-    'Graduate Student · New York University',
-    'M.S. Computer Engineering',
-    'New York, NY',
-  ],
+    'Co-founder of Verri Labs. I build models, tools, and products, and publish a small set of videos and posts. M.S. Computer Engineering, NYU.',
   portrait: '/profile.jpg',
-  portraitAlt: 'Portrait of Moosa Irfaan',
+  portraitAlt: 'Moosa Irfaan standing at a bar, wearing a light henley',
   links: [
     { label: 'GitHub', href: LINKS.github, external: true },
     { label: 'LinkedIn', href: LINKS.linkedin, external: true },
     { label: 'Resume', href: LINKS.resume, external: true },
     { label: 'Email', href: `mailto:${LINKS.email}` },
-    ...(LINKS.instagram
-      ? [{ label: 'Instagram', href: LINKS.instagram, external: true }]
-      : []),
+    { label: 'Instagram', href: LINKS.instagram, external: true },
+    { label: 'YouTube', href: LINKS.youtube, external: true },
   ],
 }
 
 export const ABOUT = {
   lead:
-    'I build systems that have to hold up — from Scout at Verri Labs to ML models on financial filings and tools that cut real editing time. NYU Computer Engineering. Prefer clear interfaces, durable backends, and software that stays out of the way.',
+    'Co-founder and product lead at Verri Labs, building a university parking platform that identifies registered vehicles with passive UHF RFID. I also publish models, audit tools, and open-source fixes. NYU, New York.',
   cells: [
-    { label: 'Education', value: 'M.S. Computer Engineering, NYU' },
-    { label: 'Location', value: 'New York, NY' },
+    { label: 'Where', value: 'New York, NY' },
     {
-      label: 'Focus',
-      value: 'AI systems · full stack · data infrastructure · developer tools',
-    },
-    {
-      label: 'Orgs',
+      label: 'On campus',
       value:
-        'NYU Tandon Consulting Club · Graduate Student Council · IEEE · Space Exploration Club · Entrepreneurial Exchange',
-    },
-    {
-      label: 'Instagram',
-      value: LINKS.instagram
-        ? 'Tech Instagram linked in the footer'
-        : 'Add your tech Instagram URL in src/data/site.js → LINKS.instagram',
-    },
-    {
-      label: 'Beyond the stack',
-      value:
-        'Game dev · gym · reading sci-fi, dystopian, and fantasy · posting on social media',
+        'Graduate Student Council (Programming Commissioner), Tandon Consulting Club, IEEE, Space Exploration Club, Entrepreneurial Exchange',
     },
   ],
 }
 
+export const OFF_CLOCK = [
+  {
+    id: 'gym',
+    title: 'Gym',
+    note: 'I train.',
+  },
+  {
+    id: 'reading',
+    title: 'Reading',
+    note: 'Sci-fi, dystopian, and fantasy.',
+  },
+]
+
 export { PROJECTS } from './projects'
+
+export const LANES = [
+  { id: 'all', label: 'All' },
+  { id: 'data', label: 'Models & data' },
+  { id: 'tools', label: 'Tools' },
+  { id: 'oss', label: 'Open source' },
+]
 
 export const EXPERIENCE = [
   {
-    role: 'Co-Founder & Engineer',
-    company: 'Verri Labs Inc. · New York, NY',
+    role: 'Co-Founder & CEO (Product Lead)',
+    company: 'Verri Labs Inc.',
+    place: 'New York, NY',
     period: 'June 2026 – Present',
     points: [
-      'Building Scout, an automated security response platform: Python/FastAPI backend, Next.js dashboard, GitHub App integration, and Claude API orchestration for automated finding triage.',
-      'Designed the system architecture end-to-end and shipped supporting infra (Vercel deployment, Resend + Supabase for waitlist/email).',
-      'Building Verri Labs’ RFID parking system.',
+      'Founded and led a venture developing a real-time university parking platform. The system identifies registered vehicles at lot entrances with passive UHF RFID permit stickers, fixed readers and antennas, and a connected backend and mobile app.',
+      'Lead strategy and the fundraising narrative, present the product to investors and faculty, and develop the pitch deck and business plan with an NYU professor.',
+    ],
+  },
+  {
+    role: 'Data Analyst Extern',
+    company: 'Truebridge',
+    place: 'Remote',
+    period: 'Jan 2026 – Mar 2026',
+    points: [
+      'Performed exploratory data analysis on large public health datasets using Python and SQL.',
+      'Built visualizations, dashboards, and analytical reports for technical and non-technical stakeholders.',
     ],
   },
   {
     role: 'Software Engineer Intern',
-    company: 'PeopleTime · Remote',
+    company: 'People Time',
+    place: 'New York, NY',
     period: 'Jan 2025 – June 2025',
     points: [
       'Developed cross-platform mobile application features using Flutter with backend services in Python and Java.',
@@ -92,7 +99,8 @@ export const EXPERIENCE = [
   },
   {
     role: 'Web Developer',
-    company: 'Fred Silver & Company · Ronkonkoma, NY',
+    company: 'Fred Silver & Company',
+    place: 'Ronkonkoma, NY',
     period: 'Nov 2024 – Jan 2025',
     points: [
       'Built an internal inventory management platform that automated manual Excel-based workflows for business operations.',
@@ -106,12 +114,13 @@ export const TECH = [
     label: 'Languages',
     items: [
       'Python',
-      'TypeScript',
       'JavaScript',
+      'TypeScript',
       'Java',
       'Dart',
-      'SQL',
       'C++',
+      'SQL',
+      'HTML/CSS',
     ],
   },
   {
@@ -121,20 +130,34 @@ export const TECH = [
       'FastAPI',
       'Node.js',
       'Flutter',
-      'Next.js',
       'scikit-learn',
+      'XGBoost',
+      'Recharts',
     ],
   },
   {
-    label: 'Infrastructure & AI',
+    label: 'Tools',
     items: [
-      'PostgreSQL',
-      'Redis',
-      'SQLite',
+      'Git',
       'GitHub Actions',
-      'Vercel',
-      'Railway',
+      'Vite',
+      'Playwright',
+      'Redis',
+      'PostgreSQL',
+      'SQLite',
+      'SQLAlchemy',
+      'ffmpeg',
+      'dnd-kit',
+    ],
+  },
+  {
+    label: 'ML / AI',
+    items: [
+      'Hugging Face Transformers',
+      'NLP',
       'Claude API',
+      'Model calibration',
+      'Real-time inference',
       'MediaPipe',
       'faster-whisper',
     ],
@@ -145,36 +168,11 @@ export const EDUCATION = [
   {
     school: 'New York University',
     degree: 'M.S. Computer Engineering',
-    detail: '2026–2027',
+    detail: 'Sept 2026 – Present',
   },
   {
     school: "St. Joseph's University",
     degree: 'B.S. Computer Science & Mathematics',
-    detail: '2022–2026',
+    detail: 'Sept 2022 – May 2026',
   },
 ]
-
-export const TERMINAL = {
-  welcome: [
-    'moosa@dev — interactive shell',
-    'Type help for commands. Esc closes. Site stays usable either way.',
-  ],
-  commands: {
-    help: [
-      'whoami     — short intro',
-      'work       — jump to selected work',
-      'xp         — jump to experience',
-      'stack      — jump to tech stack',
-      'contact    — jump to contact',
-      'play       — launch Patch Protocol (mini-game)',
-      'clear      — clear the buffer',
-      'exit       — close the terminal',
-    ],
-    whoami: [
-      'Moosa Irfaan',
-      'Software engineer · Co-founder, Verri Labs',
-      'AI systems, developer tools, full-stack products',
-      'NYU M.S. Computer Engineering',
-    ],
-  },
-}

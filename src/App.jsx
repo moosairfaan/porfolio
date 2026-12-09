@@ -1,39 +1,25 @@
-import { motion, useReducedMotion } from 'framer-motion'
 import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Explore from './components/Explore'
-import About from './components/About'
+import Selected from './components/Selected'
 import Work from './components/Work'
 import Experience from './components/Experience'
-import Tech from './components/Tech'
+import About from './components/About'
 import Education from './components/Education'
+import Tech from './components/Tech'
 import Footer from './components/Footer'
-import { pageFade } from './lib/motion'
 
 export default function App() {
-  const reduce = useReducedMotion()
-
   return (
-    <motion.div
-      className="min-h-dvh bg-bg text-ink"
-      {...(reduce
-        ? {}
-        : {
-            initial: pageFade.initial,
-            animate: pageFade.animate,
-          })}
-    >
+    <div className="min-h-dvh bg-bg text-ink">
       <Nav />
       <main>
-        <Hero />
-        <Explore />
+        <Selected />
         <Work />
         <Experience />
-        <Tech />
-        <Education />
         <About />
+        <Education />
+        <Tech />
       </main>
       <Footer />
-    </motion.div>
+    </div>
   )
 }

@@ -1,17 +1,19 @@
 export default function Section({
   id,
-  theme = 'dark',
   as: Tag = 'section',
   className = '',
+  compact = false,
   children,
   ...props
 }) {
   return (
     <Tag
       id={id}
-      data-theme={theme}
       className={[
-        'mx-auto max-w-site border-t border-line px-[var(--spacing-gutter)] py-[var(--spacing-section)]',
+        'mx-auto max-w-site border-t border-line px-[var(--spacing-gutter)]',
+        compact
+          ? 'pt-8 pb-[var(--spacing-section)]'
+          : 'py-[var(--spacing-section)]',
         className,
       ].join(' ')}
       {...props}

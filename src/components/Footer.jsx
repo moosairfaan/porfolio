@@ -1,14 +1,12 @@
 import { LINKS } from '../data/site'
-import Reveal from './Reveal'
 
 const footerLinks = [
   { label: 'GitHub', href: LINKS.github, external: true },
   { label: 'LinkedIn', href: LINKS.linkedin, external: true },
   { label: 'Email', href: `mailto:${LINKS.email}` },
   { label: 'Resume', href: LINKS.resume, external: true },
-  ...(LINKS.instagram
-    ? [{ label: 'Instagram', href: LINKS.instagram, external: true }]
-    : []),
+  { label: 'Instagram', href: LINKS.instagram, external: true },
+  { label: 'YouTube', href: LINKS.youtube, external: true },
 ]
 
 export default function Footer() {
@@ -17,48 +15,28 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      data-theme="dark"
-      className="mx-auto max-w-site border-t border-line px-[var(--spacing-gutter)] pb-12 pt-[var(--spacing-section)]"
+      className="mx-auto max-w-site border-t border-line px-[var(--spacing-gutter)] pt-[var(--spacing-section)] pb-12"
     >
-      <Reveal as="p" className="cyber-label mb-4">
-        Contact
-      </Reveal>
-      <Reveal
-        as="h2"
-        variant="text"
-        className="m-0 max-w-[16ch] font-sans text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink"
-      >
-        Let’s build something that holds up.
-      </Reveal>
+      <h2 className="section-title">Contact</h2>
+      <a href={`mailto:${LINKS.email}`} className="mt-4 inline-flex min-h-11 items-center text-link">
+        {LINKS.email}
+      </a>
 
-      <Reveal
-        as="ul"
-        className="mt-[clamp(3rem,7vw,4.5rem)] flex list-none flex-wrap gap-x-8 gap-y-5 p-0"
-      >
+      <ul className="mt-2 flex list-none flex-wrap gap-x-5 p-0">
         {footerLinks.map((link) => (
           <li key={link.label}>
             <a
               href={link.href}
-              {...(link.external
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-              className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:text-cyan"
+              className="inline-flex min-h-11 items-center text-link"
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {link.label}
             </a>
           </li>
         ))}
-        {!LINKS.instagram ? (
-          <li className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
-            Instagram — pending URL
-          </li>
-        ) : null}
-      </Reveal>
+      </ul>
 
-      <hr className="mt-[var(--spacing-section)] border-0 border-t border-line" />
-      <p className="mt-8 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
-        © {year} Moosa Irfaan · moosairfaan.dev
-      </p>
+      <p className="mt-8 mb-0 text-[0.9rem] text-muted">© {year} Moosa Irfaan</p>
     </footer>
   )
 }
